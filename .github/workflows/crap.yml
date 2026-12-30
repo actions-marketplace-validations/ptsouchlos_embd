@@ -1,0 +1,21 @@
+name: CRAP
+
+# Pull requests only: the report compares a PR with its base commit, so a run on main has nothing
+# to compare with.
+on:
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: crap-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  crap:
+    uses: ptsouchlos/infra/.github/workflows/rust-crap.yml@v1
+    with:
+      lfs: true

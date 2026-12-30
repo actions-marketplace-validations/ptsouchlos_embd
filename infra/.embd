@@ -1,13 +1,19 @@
 [metadata]
 remote = "git@github.com:ptsouchlos/infra.git"
-commit_hash = "79932afc417d21900038dcd8f8154c3661c15f76"
+commit_hash = "5534f78a5c4eea3a9436e6f2eff19b654ef3e50c"
 allow_untracked = false
 include = [
     "just/**",
     "rust/**",
 ]
 
+[metadata.tracking]
+tag = "v1.14.0"
+
 [files]
 "just/shells.just" = "sha256:ca031066da941b192b18859a4c8ebda1ecfe91ff14f57fe31489c6e83cb3bfa7"
+"rust/just/cargo.just" = "sha256:41d80654dda358d3f8e4d4f51b51b16c630eb3ef9f3c2d38e1fe53506e93b684"
 "rust/just/clippy.just" = "sha256:5ce758826bbd8f4f3ffd626792edb06ab1fe41c591f7cd099c59336c46a1081f"
-"rust/just/format.just" = "sha256:cb2e821139f1e314f5b87e4282bb75524d9d90cdd0dee1eaa524b8fa4b84f762"
+"rust/just/coverage.just" = "sha256:ac7c8afe18c0f10f0381e9cbf07ea50b280ff5da4547409cd4d20ee7d60e2e76"
+"rust/just/deps.just" = "sha256:8c896badafb3955beabee0254b4f9aaedc18e18bea7162f74a197444f3b19ae5"
+"rust/just/format.just" = "sha256:4d8caa2ee5be52073cfd55e94f93a73c4944854b19b47e83a183198bfe291434"

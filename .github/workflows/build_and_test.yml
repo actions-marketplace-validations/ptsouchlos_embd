@@ -1,10 +1,14 @@
 name: Build and test
 
+# Pull requests, not pushes: a merge to main would rerun the checks its PR just passed. The
+# weekly run on main catches what no PR caused (a new toolchain or runner image, a yanked
+# dependency, two PRs that break only together). Run it by hand to check main after a risky merge.
 on:
-  push:
-    branches: ["main"]
   pull_request:
     branches: ["main"]
+  schedule:
+    - cron: "0 5 * * 1"
+  workflow_dispatch:
 
 env:
   CARGO_TERM_COLOR: always
@@ -20,10 +24,10 @@ jobs:
     steps:
       - name: Rust ${{ matrix.rust }}
         run: rustup default ${{ matrix.rust }}
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
         with:
           lfs: true
       - name: Install just
-        uses: extractions/setup-just@v4
+        uses: extractions/setup-just@v4.0.0
       - name: Run tests
         run: just test ${{ matrix.build-type }}

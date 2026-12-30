@@ -26,13 +26,15 @@ cargo install --path .
 ### Embed a Repository
 
 ```bash
+embd add <repo link>.git [<local folder>]
+# or, equivalently
 embd add -l <repo link>.git -f <local folder>
 ```
 
-This will clone the repository to the given folder and create a `.embd` file inside it. This file tracks both the pinned remote/commit for the embed and the hashes of the files it manages, and should be commited to VCS. You can also filter the contents of the repository using `-i` and `-e` flags. These use glob filters to include or exclude certain folders or files. For example, to exclude all Markdown and include all text files, you could the following:
+Like `git submodule add`, the folder is optional and defaults to the repository name (relative to the current directory). This will clone the repository to the given folder and create a `.embd` file inside it. This file tracks both the pinned remote/commit for the embed and the hashes of the files it manages, and should be commited to VCS. You can also filter the contents of the repository using `-i` and `-e` flags. These use glob filters to include or exclude certain folders or files. For example, to exclude all Markdown and include all text files, you could the following:
 
 ```bash
-embd add -l <repo> -f <folder> -i "**.txt" -e "**.md"
+embd add <repo> <folder> -i "**.txt" -e "**.md"
 ```
 
 ### Update embeds
@@ -56,6 +58,14 @@ embd update infra --rev abcd1234
 ```
 
 This will update the files on disk and update the commit hash and file manifest tracked for that project in its `.embd` file. Updates can also be forced using `--force` and untracked files can be removed using `--overwrite`. See `embd update -h` for more details.
+
+To advance embeds that track a branch to the branch's latest commit, use the `--remote` flag:
+
+```bash
+embd update infra --remote
+```
+
+`embd add` records where each pin came from (a branch or tag) in the embed's `.embd` file. `--remote` moves branch-tracking embeds to the branch's current tip; tag-pinned and raw-hash embeds are left alone and reported.
 
 ### Check Status of Embeds
 
@@ -92,12 +102,12 @@ The `args` input overrides the command (default `status`), so you can scope the 
 
 ## Use as a pre-commit hook
 
-You can run `embd status` via [pre-commit](https://pre-commit.com/) or [`prek`](https://github.com/j178/prek) by adding this to your `.pre-commit-config.yaml`:
+You can run `embd status` via [pre-commit](https://pre-commit.com/) or [`prek`](https://github.com/j178/prek) using [embd-pre-commit](https://github.com/ptsouchlos/embd-pre-commit) (uses pre-built `embd-cli` Python wheels from PyPI, no Rust toolchain required):
 
 ```yaml
 repos:
-  - repo: https://github.com/ptsouchlos/embd
-    rev: v0.1.2 # pin to a released tag
+  - repo: https://github.com/ptsouchlos/embd-pre-commit
+    rev: v0.5.0 # pin to a released tag
     hooks:
       - id: embd-status
 ```
